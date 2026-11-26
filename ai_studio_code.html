@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les Dérangés de la Boîte — Association de jeux à Concarneau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #142c44;
+      --navy-light: #1f4263;
+      --amber: #e07a24;
+      --amber-light: #f4a261;
+      --teal: #2a9d8f;
+      --red: #e76f51;
+      --fb: #1877f2;
+      --cream: #fcf8f2;
+      --sand: #f3eadc;
+      --text: #24313f;
+      --muted: #5c6b7a;
+      --white: #ffffff;
+      --radius: 18px;
+      --shadow: 0 12px 30px rgba(20, 44, 68, 0.08);
+      --shadow-hover: 0 18px 38px rgba(20, 44, 68, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-name {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ---------- HEADER / NAV ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 248, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(20, 44, 68, 0.07);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--navy);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--amber);
+    }
+
+    .btn-nav {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: transform 0.2s, background 0.2s !important;
+    }
+
+    .btn-nav:hover {
+      background: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 2px solid var(--navy);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 1.2rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: 56px 0 72px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(244, 162, 97, 0.18), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(42, 157, 143, 0.14), transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sand);
+      border: 2px solid rgba(224, 122, 36, 0.35);
+      color: var(--navy);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.45rem);
+      color: var(--navy);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--amber);
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(224, 122, 36, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #c96818;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid rgba(20, 44, 68, 0.15);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(42, 157, 143, 0.28);
+    }
+
+    .btn-teal:hover {
+      background: #218276;
+      transform: translateY(-2px);
+    }
+
+    .btn-fb {
+      background: var(--fb);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(24, 119, 242, 0.25);
+    }
+
+    .btn-fb:hover {
+      background: #0f62cf;
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 2px dashed rgba(20, 44, 68, 0.12);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+    }
+
+    .stat span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hero-illustration {
+      background: var(--white);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 3px solid var(--sand);
+      position: relative;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- SECTIONS COMMON ---------- */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--teal);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* ---------- SOIREES ---------- */
+    .soirees {
+      background: var(--sand);
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .event-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      border: 2px solid transparent;
+    }
+
+    .event-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .event-card.expert:hover {
+      border-color: var(--navy);
+    }
+
+    .event-card.famille:hover {
+      border-color: var(--amber);
+    }
+
+    .event-art {
+      padding: 22px 26px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .event-card.expert .event-art {
+      background: linear-gradient(135deg, #142c44, #244b70);
+      color: var(--white);
+    }
+
+    .event-card.famille .event-art {
+      background: linear-gradient(135deg, #e07a24, #f4a261);
+      color: var(--white);
+    }
+
+    .event-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .event-art h3 {
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+
+    .event-svg {
+      width: 115px;
+      flex-shrink: 0;
+    }
+
+    .event-body {
+      padding: 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .info-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--sand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .next-date-box {
+      margin-top: auto;
+      background: var(--cream);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* ---------- LUDOTHEQUE ---------- */
+    .ludo-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .ludo-banner h3 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+    }
+
+    .ludo-banner h3 span {
+      color: var(--amber-light);
+    }
+
+    .ludo-banner p {
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 20px;
+    }
+
+    .ludo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 2px solid rgba(20, 44, 68, 0.12);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+      flex: 0 1 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(20, 44, 68, 0.15);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      background: var(--white);
+    }
+
+    .search-box input:focus {
+      border-color: var(--amber);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(20, 44, 68, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .game-illu {
+      height: 110px;
+      border-radius: 14px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .game-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--sand);
+      color: var(--navy);
+    }
+
+    .game-card h4 {
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+
+    .game-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--teal);
+      border-top: 1px solid var(--sand);
+      padding-top: 10px;
+    }
+
+    .ludo-cta-bottom {
+      margin-top: 34px;
+      text-align: center;
+    }
+
+    /* ---------- ESPRIT ASSO ---------- */
+    .esprit {
+      background: var(--sand);
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pillar {
+      background: var(--white);
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .pillar-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pillar h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .pillar p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* ---------- LIEUX & CONTACT ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .places-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .place-card {
+      background: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--amber);
+    }
+
+    .place-card.marin {
+      border-left-color: var(--navy);
+    }
+
+    .place-card.social {
+      border-left-color: var(--teal);
+    }
+
+    .place-card h3 {
+      color: var(--navy);
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+
+    .place-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .social-buttons .btn {
+      padding: 11px 18px;
+      font-size: 0.92rem;
+    }
+
+    .contact-form {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form h3 {
+      color: var(--navy);
+      font-size: 1.45rem;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(20, 44, 68, 0.14);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--amber);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(42, 157, 143, 0.14);
+      color: #1a6b61;
+      font-weight: 800;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 42px 0 28px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--amber-light);
+    }
+
+    .copyright {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .cards-2,
+      .ludo-banner,
+      .pillars,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 34px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        border-bottom: 2px solid var(--sand);
+        padding: 18px 4%;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#accueil" class="brand">
+        <!-- Logo SVG : Boîte + Meeple marin -->
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="6" y="14" width="52" height="42" rx="10" fill="#142c44"/>
+          <rect x="10" y="18" width="44" height="34" rx="7" fill="#e07a24"/>
+          <path d="M32 16c4 0 7 3 7 6.5 0 2-1 3.7-2.4 4.8l5.4 6.2-3.3 3-4.2-3.4V42h-5v-7.9l-4.2 3.4-3.3-3 5.4-6.2C26 26.2 25 24.5 25 22.5 25 19 28 16 32 16z" fill="#fcf8f2"/>
+          <path d="M24 14h16l-2-6H26l-2 6z" fill="#2a9d8f"/>
+        </svg>
+        <div>
+          <div class="brand-name">Les Dérangés de la Boîte</div>
+          <div class="brand-sub">Association ludique • Concarneau</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#soirees">Nos Soirées</a></li>
+          <li><a href="#ludotheque">Ludothèque</a></li>
+          <li><a href="#association">L'Asso</a></li>
+          <li><a href="#contact" class="btn-nav">Nous rejoindre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="accueil" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">🎲 Concarneau • Plus de 1 000 jeux à découvrir</div>
+        <h1>Poussez la porte, ouvrez une boîte et <span>lancez les dés !</span></h1>
+        <p>
+          <strong>Les Dérangés de la Boîte</strong> réunit joueuses et joueurs de tous horizons à Concarneau. Que vous aimiez les gros jeux de stratégie ou les parties conviviales en famille autour d'un bon repas partagé, votre place autour de la table est prête.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#soirees" class="btn btn-primary">Voir le calendrier des soirées</a>
+          <a href="https://www.myludo.fr/#!/profil/association-les-deranges-de-la-boite-15903" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Voir nos +1 000 jeux sur MyLudo ↗</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>+1 000</strong>
+            <span>Jeux en ludothèque</span>
+          </div>
+          <div class="stat">
+            <strong>Tous les jeudis</strong>
+            <span>Soirée Jeux Experts</span>
+          </div>
+          <div class="stat">
+            <strong>2e &amp; 4e vendredi</strong>
+            <span>Familiale &amp; Auberge espagnole</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRANDE ILLUSTRATION VECTORIELLE DE JEUX DE SOCIÉTÉ -->
+      <div class="hero-illustration">
+        <svg viewBox="0 0 500 410" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration de plateau de jeu, dés, cartes et pions meeples">
+          <rect width="500" height="410" rx="22" fill="#fcf8f2"/>
+          <circle cx="420" cy="70" r="55" fill="#f4a261" opacity="0.22"/>
+          <circle cx="75" cy="340" r="65" fill="#2a9d8f" opacity="0.16"/>
+
+          <!-- Plateau hexagonal façon jeu de stratégie -->
+          <g transform="translate(115, 70)">
+            <polygon points="135,55 185,84 185,142 135,171 85,142 85,84" fill="#f4a261" stroke="#142c44" stroke-width="4"/>
+            <polygon points="82,25 132,54 132,112 82,141 32,112 32,54" fill="#2a9d8f" stroke="#142c44" stroke-width="4"/>
+            <polygon points="188,25 238,54 238,112 188,141 138,112 138,54" fill="#e9c46a" stroke="#142c44" stroke-width="4"/>
+            <polygon points="82,145 132,174 132,232 82,261 32,232 32,174" fill="#1f4263" stroke="#142c44" stroke-width="4"/>
+            <polygon points="188,145 238,174 238,232 188,261 138,232 138,174" fill="#e76f51" stroke="#142c44" stroke-width="4"/>
+
+            <path d="M55 198c10-8 20-8 30 0s20 8 30 0" stroke="#fcf8f2" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M55 214c10-8 20-8 30 0s20 8 30 0" stroke="#fcf8f2" stroke-width="3.5" stroke-linecap="round"/>
+
+            <path d="M126 135l5-34h8l5 34h-18z" fill="#fcf8f2" stroke="#142c44" stroke-width="2.5"/>
+            <rect x="128" y="95" width="14" height="7" rx="2" fill="#e76f51" stroke="#142c44" stroke-width="2"/>
+            <circle cx="135" cy="91" r="4" fill="#ffe66d"/>
+          </g>
+
+          <!-- Cartes à jouer à gauche -->
+          <g transform="rotate(-14 78 215)">
+            <rect x="35" y="140" width="84" height="118" rx="12" fill="#ffffff" stroke="#142c44" stroke-width="4"/>
+            <rect x="44" y="149" width="66" height="100" rx="8" fill="#f3eadc"/>
+            <polygon points="77,172 95,198 77,224 59,198" fill="#e76f51"/>
+            <circle cx="54" cy="160" r="4" fill="#142c44"/>
+            <circle cx="100" cy="238" r="4" fill="#142c44"/>
+          </g>
+
+          <!-- Dé 6 faces (D6) -->
+          <g transform="translate(360, 258) rotate(12)">
+            <rect x="0" y="0" width="76" height="76" rx="16" fill="#ffffff" stroke="#142c44" stroke-width="4.5"/>
+            <circle cx="22" cy="22" r="6" fill="#142c44"/>
+            <circle cx="54" cy="22" r="6" fill="#142c44"/>
+            <circle cx="38" cy="38" r="6" fill="#e07a24"/>
+            <circle cx="22" cy="54" r="6" fill="#142c44"/>
+            <circle cx="54" cy="54" r="6" fill="#142c44"/>
+          </g>
+
+          <!-- Dé à 20 faces (D20) -->
+          <g transform="translate(378, 52)">
+            <polygon points="45,4 85,27 85,73 45,96 5,73 5,27" fill="#2a9d8f" stroke="#142c44" stroke-width="4"/>
+            <polygon points="45,14 75,66 15,66" fill="#3ab7a8" stroke="#142c44" stroke-width="3"/>
+            <line x1="45" y1="4" x2="45" y2="14" stroke="#142c44" stroke-width="3"/>
+            <line x1="5" y1="27" x2="15" y2="66" stroke="#142c44" stroke-width="3"/>
+            <line x1="85" y1="27" x2="75" y2="66" stroke="#142c44" stroke-width="3"/>
+            <line x1="45" y1="96" x2="15" y2="66" stroke="#142c44" stroke-width="3"/>
+            <line x1="45" y1="96" x2="75" y2="66" stroke="#142c44" stroke-width="3"/>
+            <text x="45" y="54" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">20</text>
+          </g>
+
+          <!-- Meeples -->
+          <g transform="translate(104, 290)">
+            <path d="M26 4c7 0 12 5 12 11 0 3.5-1.7 6.6-4.2 8.5l9.2 10.5-5.6 5.2-7.4-5.9V50H18V33.3l-7.4 5.9L5 34l9.2-10.5C11.7 21.6 10 18.5 10 15c0-6 5-11 12-11h4z" fill="#e9c46a" stroke="#142c44" stroke-width="3.5" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(166, 306)">
+            <path d="M26 4c7 0 12 5 12 11 0 3.5-1.7 6.6-4.2 8.5l9.2 10.5-5.6 5.2-7.4-5.9V50H18V33.3l-7.4 5.9L5 34l9.2-10.5C11.7 21.6 10 18.5 10 15c0-6 5-11 12-11h4z" fill="#e76f51" stroke="#142c44" stroke-width="3.5" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Jetons -->
+          <circle cx="295" cy="345" r="20" fill="#142c44"/>
+          <circle cx="295" cy="345" r="13" fill="none" stroke="#f4a261" stroke-width="3" stroke-dasharray="5 4"/>
+          <circle cx="318" cy="355" r="20" fill="#e07a24" stroke="#142c44" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOS SOIRÉES -->
+  <section id="soirees" class="soirees">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Rendez-vous réguliers</span>
+        <h2>Deux ambiances, une même passion du jeu</h2>
+        <p>Choisissez votre soirée selon votre envie du moment… ou venez aux deux !</p>
+      </div>
+
+      <div class="cards-2">
+        <!-- CARTE JEUX EXPERTS -->
+        <article class="event-card expert">
+          <div class="event-art">
+            <div>
+              <span class="event-pill">Tous les jeudis</span>
+              <h3>Soirée Jeux Experts</h3>
+            </div>
+            <svg class="event-svg" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+              <polygon points="44,12 72,22 80,50 60,72 30,66 20,38" fill="#f4a261" stroke="#fcf8f2" stroke-width="3"/>
+              <polygon points="44,24 62,38 56,58 34,58 28,38" fill="#e07a24" stroke="#fcf8f2" stroke-width="2"/>
+              <path d="M92 34c5 0 9 4 9 9 0 3-1.5 5.4-3.6 7l7 8-4.2 4-5.4-4.4V72h-5.6V57.6L84.8 62l-4.2-4 7-8c-2.1-1.6-3.6-4-3.6-7 0-5 4-9 8-9z" fill="#2a9d8f" stroke="#fcf8f2" stroke-width="2.5"/>
+              <circle cx="28" cy="78" r="10" fill="#fcf8f2"/>
+              <circle cx="28" cy="78" r="4" fill="#142c44"/>
+            </svg>
+          </div>
+          <div class="event-body">
+            <p>
+              Envie de vous creuser les méninges sur des jeux de gestion profonds, de placement d'ouvriers, de deckbuilding ou d'affrontement stratégique ? Retrouvez-nous chaque jeudi soir pour des parties passionnantes !
+            </p>
+            <ul class="info-list">
+              <li><span class="info-icon">📅</span> Tous les jeudis</li>
+              <li><span class="info-icon">🕢</span> À partir de 19h30</li>
+              <li><span class="info-icon">⚓</span> À <strong>L'Abri du Marin</strong> (Concarneau)</li>
+            </ul>
+            <div class="next-date-box" id="nextThursdayBox">
+              Prochaine soirée expert : calcul en cours…
+            </div>
+          </div>
+        </article>
+
+        <!-- CARTE SOIRÉE FAMILIALE -->
+        <article class="event-card famille">
+          <div class="event-art">
+            <div>
+              <span class="event-pill">2e &amp; 4e vendredi du mois</span>
+              <h3>Soirée Familiale &amp; Auberge Espagnole</h3>
+            </div>
+            <svg class="event-svg" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+              <rect x="14" y="22" width="38" height="54" rx="7" transform="rotate(-10 14 22)" fill="#fcf8f2" stroke="#142c44" stroke-width="3"/>
+              <circle cx="33" cy="48" r="7" fill="#e76f51"/>
+              <rect x="52" y="16" width="52" height="26" rx="6" fill="#fcf8f2" stroke="#142c44" stroke-width="3"/>
+              <line x1="78" y1="16" x2="78" y2="42" stroke="#142c44" stroke-width="2.5"/>
+              <circle cx="65" cy="29" r="3.5" fill="#142c44"/>
+              <circle cx="88" cy="24" r="3" fill="#2a9d8f"/>
+              <circle cx="96" cy="34" r="3" fill="#2a9d8f"/>
+              <path d="M74 52c4 0 7 3 7 6.5 0 2-1 3.7-2.4 4.8l5 5.7-3 2.8-3.9-3.1V78h-5.4v-9.3l-3.9 3.1-3-2.8 5-5.7C68 62.2 67 60.5 67 58.5c0-3.5 3-6.5 7-6.5z" fill="#142c44"/>
+              <path d="M98 56c3.5 0 6 2.5 6 5.5 0 1.8-.9 3.2-2.1 4.2l4.4 5-2.6 2.4-3.4-2.7V78h-4.6v-7.6l-3.4 2.7-2.6-2.4 4.4-5c-1.2-1-2.1-2.4-2.1-4.2 0-3 2.5-5.5 6-5.5z" fill="#2a9d8f"/>
+            </svg>
+          </div>
+          <div class="event-body">
+            <p>
+              Une soirée accessible à tous les âges : jeux d'ambiance, coopératifs, jeux rapides ou initiés. Le tout accompagné d'un <strong>repas convivial en mode auberge espagnole</strong> : chacun apporte un petit quelque chose à partager !
+            </p>
+            <ul class="info-list">
+              <li><span class="info-icon">📅</span> Le 2e et le 4e vendredi de chaque mois</li>
+              <li><span class="info-icon">🕡</span> À partir de 18h30</li>
+              <li><span class="info-icon">🏠</span> À la <strong>Maison des Associations</strong> (Concarneau)</li>
+              <li><span class="info-icon">🍕</span> Repas partagé : apportez salé, sucré ou boisson</li>
+            </ul>
+            <div class="next-date-box" id="nextFamilyFridayBox">
+              Prochaine soirée familiale : calcul en cours…
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUDOTHÈQUE -->
+  <section id="ludotheque">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Notre trésor ludique</span>
+        <h2>Une ludothèque de plus de 1 000 jeux</h2>
+        <p>Des grands classiques intemporels aux dernières sorties primées, consultez notre catalogue complet en ligne sur MyLudo !</p>
+      </div>
+
+      <div class="ludo-banner">
+        <div>
+          <h3>+ de <span>1 000 boîtes</span> accessibles aux adhérents</h3>
+          <p>
+            Jeux d'enquête, deckbuilding, roll &amp; write, jeux à deux, coopératifs ou gros jeux experts : toute notre collection est recensée et mise à jour sur notre profil officiel MyLudo. Pas besoin de connaître les règles, on vous explique tout sur place !
+          </p>
+          <a href="https://www.myludo.fr/#!/profil/association-les-deranges-de-la-boite-15903" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Consulter le catalogue complet sur MyLudo ↗
+          </a>
+        </div>
+        <!-- Illustration SVG étagère de boîtes de jeux -->
+        <svg viewBox="0 0 320 160" fill="none" aria-hidden="true">
+          <rect x="10" y="132" width="300" height="14" rx="7" fill="#e07a24"/>
+          <rect x="24" y="24" width="44" height="108" rx="6" fill="#e76f51" stroke="#fcf8f2" stroke-width="2.5"/>
+          <circle cx="46" cy="54" r="10" fill="#fcf8f2"/>
+          <rect x="74" y="42" width="54" height="90" rx="6" fill="#2a9d8f" stroke="#fcf8f2" stroke-width="2.5"/>
+          <polygon points="101,62 114,84 88,84" fill="#e9c46a"/>
+          <rect x="142" y="18" width="42" height="114" rx="6" transform="rotate(-5 142 18)" fill="#e9c46a" stroke="#fcf8f2" stroke-width="2.5"/>
+          <rect x="196" y="34" width="48" height="98" rx="6" fill="#f4a261" stroke="#fcf8f2" stroke-width="2.5"/>
+          <rect x="208" y="54" width="24" height="24" rx="5" fill="#142c44"/>
+          <rect x="250" y="52" width="44" height="80" rx="6" fill="#fcf8f2" stroke="#142c44" stroke-width="2.5"/>
+          <circle cx="272" cy="84" r="8" fill="#e76f51"/>
+        </svg>
+      </div>
+
+      <!-- Filtres & Recherche (aperçu d'exemples) -->
+      <div class="ludo-controls">
+        <div class="filter-group" id="filterButtons">
+          <button class="filter-btn active" data-filter="all">Tous les styles</button>
+          <button class="filter-btn" data-filter="expert">Experts</button>
+          <button class="filter-btn" data-filter="familial">Familiaux</button>
+          <button class="filter-btn" data-filter="ambiance">Ambiance</button>
+          <button class="filter-btn" data-filter="coop">Coopératifs</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="gameSearch" placeholder="Filtrer ces exemples de jeux..." aria-label="Rechercher un jeu" />
+        </div>
+      </div>
+
+      <div class="games-grid" id="gamesGrid"></div>
+
+      <div class="ludo-cta-bottom">
+        <a href="https://www.myludo.fr/#!/profil/association-les-deranges-de-la-boite-15903" target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+          Explorer les +1 000 jeux sur MyLudo ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPRIT DE L'ASSO -->
+  <section id="association" class="esprit">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Pourquoi nous rejoindre ?</span>
+        <h2>L'esprit des Dérangés de la Boîte</h2>
+        <p>Que vous soyez joueur débutant curieux ou stratège aguerri, vous êtes les bienvenus.</p>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="20" fill="#e07a24"/>
+              <path d="M16 26c2 4 5 6 8 6s6-2 8-6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="18" cy="19" r="2.5" fill="#fff"/>
+              <circle cx="30" cy="19" r="2.5" fill="#fff"/>
+            </svg>
+          </div>
+          <h3>Accueil chaleureux</h3>
+          <p>Pas besoin de venir accompagné ou de connaître les règles : on forme les tables ensemble dès votre arrivée.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="10" width="32" height="28" rx="6" fill="#2a9d8f"/>
+              <path d="M16 20h16M16 28h10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Explication des règles</h3>
+          <p>Toujours un « dérangé » dans le coin pour expliquer clairement les règles en 5 minutes avant de démarrer.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-icon">
+            <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+              <polygon points="24,6 42,16 42,32 24,42 6,32 6,16" fill="#142c44"/>
+              <circle cx="24" cy="24" r="7" fill="#f4a261"/>
+            </svg>
+          </div>
+          <h3>Variété infinie</h3>
+          <p>Avec plus de 1 000 jeux disponibles à Concarneau, chaque semaine offre l'occasion de tester une nouvelle pépite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIEUX & CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Infos pratiques</span>
+        <h2>Où jouer avec nous à Concarneau ?</h2>
+        <p>Retrouvez nos deux points de rendez-vous, suivez notre actualité sur Facebook et explorez nos jeux sur MyLudo.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="places-stack">
+          <div class="place-card marin">
+            <h3>⚓ L'Abri du Marin — Soirées Jeux Experts</h3>
+            <p>
+              <strong>Quand :</strong> Tous les jeudis à partir de 19h30.<br />
+              <strong>Ambiance :</strong> Jeux de stratégie, experts et passionnés au cœur de Concarneau.
+            </p>
+          </div>
+
+          <div class="place-card">
+            <h3>🏠 Maison des Associations — Soirées Familiales</h3>
+            <p>
+              <strong>Quand :</strong> Le 2e et le 4e vendredi de chaque mois à partir de 18h30.<br />
+              <strong>Ambiance :</strong> Jeux familiaux &amp; d'ambiance + repas convivial en mode auberge espagnole.
+            </p>
+          </div>
+
+          <div class="place-card social">
+            <h3>📣 Suivre l'association &amp; voir la ludothèque</h3>
+            <p>
+              Retrouvez nos dernières actus, photos de soirées et l'ensemble de nos boîtes en ligne :
+            </p>
+            <div class="social-buttons">
+              <a href="https://www.facebook.com/p/Les-D%C3%A9rang%C3%A9s-de-la-Bo%C3%AEte-Association-de-jeu-et-loisirs-61550853170184/" target="_blank" rel="noopener noreferrer" class="btn btn-fb">
+                Page Facebook ↗
+              </a>
+              <a href="https://www.myludo.fr/#!/profil/association-les-deranges-de-la-boite-15903" target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+                Ludothèque MyLudo ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Envoyer un message à l'asso</h3>
+          <div class="form-group">
+            <label for="name">Votre prénom / pseudo</label>
+            <input type="text" id="name" required placeholder="Ex : Morgane" />
+          </div>
+          <div class="form-group">
+            <label for="email">Votre e-mail</label>
+            <input type="email" id="email" required placeholder="morgane@exemple.fr" />
+          </div>
+          <div class="form-group">
+            <label for="interest">Quelle soirée vous intéresse ?</label>
+            <select id="interest">
+              <option>Soirée Jeux Experts (Jeudi 19h30 - L'Abri du Marin)</option>
+              <option>Soirée Familiale &amp; Auberge Espagnole (2e &amp; 4e vendredi 18h30)</option>
+              <option>Les deux / Renseignement général</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Votre message</label>
+            <textarea id="message" rows="3" placeholder="Bonjour ! J'aimerais passer jeudi ou vendredi prochain..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Envoyer mon message 🎲</button>
+          <div class="form-feedback" id="formFeedback">
+            Merci ! Votre message est prêt (pensez à relier ce formulaire à votre adresse mail ou à nous contacter directement via notre page Facebook). À très vite autour d'un plateau !
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">Les Dérangés de la Boîte — Concarneau</div>
+          <small>Association de jeux de société • +1 000 jeux en ludothèque</small>
+        </div>
+        <div class="footer-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#soirees">Soirées</a>
+          <a href="https://www.myludo.fr/#!/profil/association-les-deranges-de-la-boite-15903" target="_blank" rel="noopener noreferrer">MyLudo</a>
+          <a href="https://www.facebook.com/p/Les-D%C3%A9rang%C3%A9s-de-la-Bo%C3%AEte-Association-de-jeu-et-loisirs-61550853170184/" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © <span id="yearNow"></span> Les Dérangés de la Boîte • Fait avec passion pour le jeu de société à Concarneau.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Année dynamique
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // Calcul du prochain jeudi (Soirée Expert)
+    function updateNextThursday() {
+      const now = new Date();
+      const day = now.getDay(); // 4 = jeudi
+      let diff = (4 - day + 7) % 7;
+      if (diff === 0 && now.getHours() >= 22) diff = 7;
+
+      const next = new Date(now);
+      next.setDate(now.getDate() + diff);
+
+      const formatted = next.toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+
+      document.getElementById('nextThursdayBox').textContent =
+        diff === 0
+          ? "C'est ce soir ! Jeudi à 19h30 à L'Abri du Marin"
+          : `Prochaine soirée expert : ${formatted} à 19h30`;
+    }
+
+    // Calcul exact du prochain 2e ou 4e vendredi du mois (Soirée Familiale)
+    function getSecondAndFourthFridays(year, month) {
+      const firstDayOfMonth = new Date(year, month, 1).getDay(); // 0 = dim ... 5 = ven
+      const firstFridayOffset = (5 - firstDayOfMonth + 7) % 7;
+      const firstFridayDate = 1 + firstFridayOffset;
+
+      return [
+        { date: new Date(year, month, firstFridayDate + 7), rank: '2e vendredi' },
+        { date: new Date(year, month, firstFridayDate + 21), rank: '4e vendredi' }
+      ];
+    }
+
+    function updateNextFamilyFriday() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      // Vérifie le mois en cours et le mois suivant
+      const candidates = [
+        ...getSecondAndFourthFridays(now.getFullYear(), now.getMonth()),
+        ...getSecondAndFourthFridays(now.getFullYear(), now.getMonth() + 1)
+      ];
+
+      const next = candidates.find(item => {
+        if (item.date > todayMidnight) return true;
+        if (item.date.getTime() === todayMidnight.getTime() && now.getHours() < 22) return true;
+        return false;
+      });
+
+      if (next) {
+        const isToday = next.date.getTime() === todayMidnight.getTime();
+        const formatted = next.date.toLocaleDateString('fr-FR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long'
+        });
+
+        document.getElementById('nextFamilyFridayBox').textContent = isToday
+          ? `C'est ce soir (${next.rank}) ! À partir de 18h30 à la Maison des Associations`
+          : `Prochaine soirée familiale (${next.rank}) : ${formatted} à 18h30`;
+      }
+    }
+
+    updateNextThursday();
+    updateNextFamilyFriday();
+
+    // Illustrations SVG par style de jeu
+    const svgByType = {
+      expert: `
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none">
+          <polygon points="48,6 76,22 76,54 48,70 20,54 20,22" fill="#142c44"/>
+          <polygon points="48,15 68,27 68,49 48,61 28,49 28,27" fill="#2a9d8f"/>
+          <circle cx="48" cy="38" r="9" fill="#e9c46a"/>
+        </svg>`,
+      familial: `
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none">
+          <rect x="14" y="16" width="44" height="44" rx="10" fill="#e07a24"/>
+          <circle cx="28" cy="30" r="4" fill="#fff"/>
+          <circle cx="44" cy="46" r="4" fill="#fff"/>
+          <path d="M68 20c5 0 9 4 9 9 0 3-1.5 5.4-3.6 7l7 8-4.2 4-5.4-4.4V60h-5.6V45.6L59.8 50l-4.2-4 7-8c-2.1-1.6-3.6-4-3.6-7 0-5 4-9 9-9z" fill="#142c44"/>
+        </svg>`,
+      ambiance: `
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none">
+          <rect x="16" y="14" width="38" height="52" rx="8" transform="rotate(-10 16 14)" fill="#e76f51"/>
+          <rect x="40" y="14" width="38" height="52" rx="8" transform="rotate(10 40 14)" fill="#e9c46a" stroke="#142c44" stroke-width="2.5"/>
+          <circle cx="57" cy="42" r="7" fill="#142c44"/>
+        </svg>`,
+      coop: `
+        <svg width="96" height="80" viewBox="0 0 96 80" fill="none">
+          <circle cx="36" cy="40" r="22" fill="#2a9d8f" opacity="0.88"/>
+          <circle cx="60" cy="40" r="22" fill="#f4a261" opacity="0.88"/>
+          <circle cx="48" cy="40" r="8" fill="#142c44"/>
+        </svg>`
+    };
+
+    const sampleGames = [
+      {
+        title: "Les Ruines de Narak",
+        category: "expert",
+        tag: "Jeu Expert",
+        desc: "Exploration, deckbuilding et placement d'ouvriers au cœur d'une île mystérieuse.",
+        players: "1-4 joueurs",
+        time: "90-120 min"
+      },
+      {
+        title: "Ark Nova",
+        category: "expert",
+        tag: "Jeu Expert",
+        desc: "Construisez le parc zoologique le plus moderne et soutenez la préservation animale.",
+        players: "1-4 joueurs",
+        time: "120-150 min"
+      },
+      {
+        title: "Les Aventuriers du Rail",
+        category: "familial",
+        tag: "Familial",
+        desc: "Reliez les grandes villes par le rail dans un classique accessible dès la première partie.",
+        players: "2-5 joueurs",
+        time: "45 min"
+      },
+      {
+        title: "Skyjo",
+        category: "familial",
+        tag: "Familial",
+        desc: "Échangez vos cartes au meilleur moment pour obtenir le plus petit score possible.",
+        players: "2-8 joueurs",
+        time: "30 min"
+      },
+      {
+        title: "Codenames",
+        category: "ambiance",
+        tag: "Ambiance",
+        desc: "Faites deviner plusieurs mots à votre équipe avec un seul indice bien choisi.",
+        players: "4-8+ joueurs",
+        time: "20 min"
+      },
+      {
+        title: "Just One",
+        category: "ambiance",
+        tag: "Ambiance",
+        desc: "Jeu de mots coopératif malin où les indices en double s'annulent !",
+        players: "3-7 joueurs",
+        time: "20 min"
+      },
+      {
+        title: "Spirit Island",
+        category: "coop",
+        tag: "Coopératif Expert",
+        desc: "Incarnez les esprits de l'île et unissez vos pouvoirs face aux envahisseurs.",
+        players: "1-4 joueurs",
+        time: "90-120 min"
+      },
+      {
+        title: "The Crew",
+        category: "coop",
+        tag: "Coopératif",
+        desc: "Remportez des plis en silence à travers 50 missions spatiales palpitantes.",
+        players: "2-5 joueurs",
+        time: "20 min"
+      }
+    ];
+
+    const gamesGrid = document.getElementById('gamesGrid');
+    const searchInput = document.getElementById('gameSearch');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    let activeFilter = 'all';
+
+    function renderGames() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = sampleGames.filter(g => {
+        const matchCat = activeFilter === 'all' || g.category === activeFilter;
+        const matchText = g.title.toLowerCase().includes(query) || g.desc.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        gamesGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);font-weight:700;">Aucun exemple affiché ici pour cette recherche — consultez directement nos +1 000 jeux sur notre page MyLudo ci-dessous !</p>`;
+        return;
+      }
+
+      gamesGrid.innerHTML = filtered.map(game => `
+        <article class="game-card">
+          <div class="game-illu">${svgByType[game.category]}</div>
+          <span class="game-tag">${game.tag}</span>
+          <h4>${game.title}</h4>
+          <p>${game.desc}</p>
+          <div class="game-meta">
+            <span>👥 ${game.players}</span>
+            <span>⏱ ${game.time}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        renderGames();
+      });
+    });
+
+    searchInput.addEventListener('input', renderGames);
+    renderGames();
+
+    // Formulaire de contact
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formFeedback').style.display = 'block';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
